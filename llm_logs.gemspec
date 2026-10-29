@@ -6,12 +6,12 @@ Gem::Specification.new do |spec|
   spec.authors     = ["Anton"]
   spec.summary     = "Rails engine for LLM logging and prompt management"
   spec.description = "Mountable Rails engine that provides hierarchical LLM call tracing and versioned prompt management with Mustache templates."
-  spec.homepage    = "https://github.com/tonic20/llm_logs"
+  spec.homepage    = "https://www.kopylov.net/blog/why-i-built-llmlogs.html"
   spec.license     = "MIT"
 
   spec.metadata["homepage_uri"]      = spec.homepage
-  spec.metadata["source_code_uri"]   = spec.homepage
-  spec.metadata["changelog_uri"]     = "#{spec.homepage}/blob/main/CHANGELOG.md"
+  spec.metadata["source_code_uri"]   = "https://github.com/tonic20/llm_logs"
+  spec.metadata["changelog_uri"]     = "https://github.com/tonic20/llm_logs/blob/main/CHANGELOG.md"
 
   spec.required_ruby_version = ">= 3.3"
 
