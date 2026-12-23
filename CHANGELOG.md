@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.1] - 2026-12-23
+
+### Fixed
+- The prompts list now shows and sorts by the updated timestamp when a new version changes only the content, model, or model parameters.
+
 ## [0.8.0] - 2026-10-22
 
 ### Changed
