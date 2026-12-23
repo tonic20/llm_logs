@@ -2,7 +2,7 @@ require "mustache"
 
 module LlmLogs
   class PromptVersion < ApplicationRecord
-    belongs_to :prompt
+    belongs_to :prompt, touch: true
     has_many :traces, class_name: "LlmLogs::Trace", dependent: :nullify
 
     validates :version_number, presence: true, uniqueness: { scope: :prompt_id }

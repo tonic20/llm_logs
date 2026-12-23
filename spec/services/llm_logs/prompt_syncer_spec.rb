@@ -59,7 +59,20 @@ RSpec.describe LlmLogs::PromptSyncer do
   it "does not create a new version when content is unchanged" do
     write("skills/foo.md", "---\nslug: foo\nname: F\n---\nsame body\n")
     sync!
-    expect { sync! }.not_to change { LlmLogs::Prompt.find_by!(slug: "foo").versions.count }
+    prompt = LlmLogs::Prompt.find_by!(slug: "foo")
+    expect { sync! }.not_to change { prompt.reload.updated_at }
+    expect(prompt.versions.count).to eq(1)
+  end
+
+  it "updates the prompt timestamp when only the model changes" do
+    write("skills/foo.md", "---\nslug: foo\nname: F\nmodel: old\n---\nsame body\n")
+    sync!
+    prompt = LlmLogs::Prompt.find_by!(slug: "foo")
+    prompt.update_column(:updated_at, 1.day.ago)
+
+    write("skills/foo.md", "---\nslug: foo\nname: F\nmodel: new\n---\nsame body\n")
+    expect { sync! }.to change { prompt.reload.updated_at }
+    expect(prompt.updated_at).to be >= prompt.current_version.created_at
   end
 
   it "creates a new version when the body changes" do
